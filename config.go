@@ -1,7 +1,7 @@
 package dalgo2http
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io/fs"
 	"net"

@@ -2,7 +2,8 @@ package dalgo2http
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	json "encoding/json/v2"
 	"fmt"
 	"io/fs"
 	"net/http"
@@ -21,9 +22,9 @@ import (
 // produced, so a snapshot answer's Provenance is exact rather than
 // synthesized at read time.
 type snapshotEnvelope struct {
-	FetchedAt  time.Time       `json:"fetchedAt"`
-	StatusCode int             `json:"statusCode"`
-	Body       json.RawMessage `json:"body"`
+	FetchedAt  time.Time      `json:"fetchedAt"`
+	StatusCode int            `json:"statusCode"`
+	Body       jsontext.Value `json:"body"`
 }
 
 type snapshotMeta struct {
@@ -85,8 +86,8 @@ func Record(ctx context.Context, client *http.Client, coll Collection, params ma
 	if err != nil {
 		return "", err
 	}
-	env := snapshotEnvelope{FetchedAt: time.Now().UTC(), StatusCode: status, Body: json.RawMessage(body)}
-	encoded, err := json.MarshalIndent(env, "", "  ")
+	env := snapshotEnvelope{FetchedAt: time.Now().UTC(), StatusCode: status, Body: jsontext.Value(body)}
+	encoded, err := json.Marshal(env, jsontext.WithIndent("  "))
 	if err != nil {
 		return "", fmt.Errorf("dalgo2http: encode snapshot: %w", err)
 	}
