@@ -2,7 +2,9 @@ package dalgo2http
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	json "encoding/json/v2"
 	"fmt"
 	"io/fs"
 	"net/http"
@@ -21,9 +23,9 @@ import (
 // produced, so a snapshot answer's Provenance is exact rather than
 // synthesized at read time.
 type snapshotEnvelope struct {
-	FetchedAt  time.Time       `json:"fetchedAt"`
-	StatusCode int             `json:"statusCode"`
-	Body       json.RawMessage `json:"body"`
+	FetchedAt  time.Time         `json:"fetchedAt"`
+	StatusCode int               `json:"statusCode"`
+	Body       jsonv1.RawMessage `json:"body"`
 }
 
 type snapshotMeta struct {
@@ -62,7 +64,7 @@ func readSnapshot(fsys fs.FS, key string) ([]byte, snapshotMeta, error) {
 		return nil, snapshotMeta{}, fmt.Errorf("%w: %s: %v", ErrSnapshotMiss, key, err)
 	}
 	var env snapshotEnvelope
-	if err := json.Unmarshal(data, &env); err != nil {
+	if err := json.Unmarshal(data, &env, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, snapshotMeta{}, fmt.Errorf("dalgo2http: corrupt snapshot %s: %w", key, err)
 	}
 	return env.Body, snapshotMeta{StatusCode: env.StatusCode, FetchedAt: env.FetchedAt}, nil
@@ -85,8 +87,8 @@ func Record(ctx context.Context, client *http.Client, coll Collection, params ma
 	if err != nil {
 		return "", err
 	}
-	env := snapshotEnvelope{FetchedAt: time.Now().UTC(), StatusCode: status, Body: json.RawMessage(body)}
-	encoded, err := json.MarshalIndent(env, "", "  ")
+	env := snapshotEnvelope{FetchedAt: time.Now().UTC(), StatusCode: status, Body: jsonv1.RawMessage(body)}
+	encoded, err := json.Marshal(env, jsonv1.DefaultOptionsV1(), jsontext.WithIndent("  "))
 	if err != nil {
 		return "", fmt.Errorf("dalgo2http: encode snapshot: %w", err)
 	}
