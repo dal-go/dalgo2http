@@ -1,7 +1,8 @@
 package dalgo2http
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"strings"
 )
@@ -12,7 +13,7 @@ import (
 // object treated as one row — the shape Collection.RowsPath documents.
 func extractRows(body []byte, rowsPath string) ([]map[string]any, error) {
 	var decoded any
-	if err := json.Unmarshal(body, &decoded); err != nil {
+	if err := json.Unmarshal(body, &decoded, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, fmt.Errorf("dalgo2http: decode response JSON: %w", err)
 	}
 	if rowsPath != "" {

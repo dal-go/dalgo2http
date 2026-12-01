@@ -1,7 +1,8 @@
 package dalgo2http
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io/fs"
 	"net"
@@ -92,7 +93,7 @@ func LoadConfigYAML(data []byte) (Config, error) {
 // LoadConfigJSON parses a Config from JSON. See LoadConfigYAML.
 func LoadConfigJSON(data []byte) (Config, error) {
 	var file configFile
-	if err := json.Unmarshal(data, &file); err != nil {
+	if err := json.Unmarshal(data, &file, jsonv1.DefaultOptionsV1()); err != nil {
 		return Config{}, fmt.Errorf("%w: parse JSON: %v", ErrInvalidConfig, err)
 	}
 	return configFromFile(file)
