@@ -11,4 +11,4 @@ SpecScore tree for the `dalgo2http` HTTP/JSON DALgo adapter.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/spec-index-specification*
+*This document follows the https://specscore.org/spec-index-specification*
