@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
 # Feature: HTTP/JSON adapter
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=explore) | [Edit](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=edit) | [Ask question](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=ask) | [Request change](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=explore) | [Edit](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=edit) | [Ask question](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=ask) | [Request change](https://specscore.studio/app/github.com/dal-go/dalgo2http/spec/features/http-json-adapter?op=request-change) |
 **Status:** Implementing
 **Source Ideas:** —
 
@@ -203,4 +203,4 @@ executor consuming this package; wiring that consumer is out of this
 package's scope (see PR body for what stream S11 did and did not cover).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
